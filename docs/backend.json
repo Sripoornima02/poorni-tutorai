@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the EduConnect application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "isTutor": {
+          "type": "boolean",
+          "description": "Indicates whether the user is a tutor."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or description of the user."
+        },
+        "profilePicture": {
+          "type": "string",
+          "description": "URL of the user's profile picture, may be null.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "isTutor"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Access is restricted to the authenticated user matching the userId. The 'id' field in the UserProfile document MUST match the 'userId' path parameter.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user, obtained from Firebase Authentication."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure is designed to support user authentication and profile management for the EduConnect application. It prioritizes authorization independence by isolating user profiles within their own document, eliminating the need for complex `get()` calls in security rules. The structure also addresses QAPs by segregating user data, ensuring secure list operations.\n\nSpecifically:\n\n*   User profiles are stored in `/users/{userId}`.  Access is restricted to the authenticated user matching the `userId` parameter. This provides a simple and secure ownership model.\n\nThis structure facilitates secure and scalable user authentication and profile management."
+  }
+}

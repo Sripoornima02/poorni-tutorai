@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar } from '@/components/ui/calendar';
 import { Button } from '@/components/ui/button';
@@ -18,10 +18,16 @@ interface BookingSectionProps {
 const timeSlots = ["9:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"];
 
 export default function BookingSection({ tutor }: BookingSectionProps) {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>();
   const [selectedTime, setSelectedTime] = useState<string | undefined>();
   const [isConfirming, setIsConfirming] = useState(false);
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setDate(new Date());
+    setIsClient(true);
+  }, []);
 
   const handleBookSession = () => {
     if (date && selectedTime) {
@@ -65,7 +71,7 @@ export default function BookingSection({ tutor }: BookingSectionProps) {
               selected={date}
               onSelect={setDate}
               className="rounded-md border"
-              disabled={(day) => day < new Date(new Date().setDate(new Date().getDate() - 1))}
+              disabled={!isClient ? () => true : (day) => day < new Date(new Date().setDate(new Date().getDate() - 1))}
               suppressHydrationWarning
             />
           </div>

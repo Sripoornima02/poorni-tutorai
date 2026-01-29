@@ -13,8 +13,8 @@ export default function Header() {
           </span>
         </Link>
         <div className="flex items-center gap-2">
-          <Button variant="ghost">Log In</Button>
-          <Button>Sign Up</Button>
+          <Button variant="ghost" suppressHydrationWarning>Log In</Button>
+          <Button suppressHydrationWarning>Sign Up</Button>
         </div>
       </div>
     </header>

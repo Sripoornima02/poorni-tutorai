@@ -54,10 +54,11 @@ export default function TutorDirectory({ tutors }: TutorDirectoryProps) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10"
+              suppressHydrationWarning
             />
           </div>
           <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" suppressHydrationWarning>
               <SelectValue placeholder="Filter by subject" />
             </SelectTrigger>
             <SelectContent>
@@ -69,7 +70,7 @@ export default function TutorDirectory({ tutors }: TutorDirectoryProps) {
             </SelectContent>
           </Select>
           <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" suppressHydrationWarning>
               <SelectValue placeholder="Filter by availability" />
             </SelectTrigger>
             <SelectContent>

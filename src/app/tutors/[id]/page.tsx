@@ -106,7 +106,7 @@ export default function TutorProfilePage({ params }: { params: { id: string } })
                                 <div>
                                     <div className="flex items-center gap-4">
                                         <p className="font-semibold">{review.studentName}</p>
-                                        <p className="text-xs text-muted-foreground">{new Date(review.date).toLocaleDateString()}</p>
+                                        <p className="text-xs text-muted-foreground" suppressHydrationWarning>{new Date(review.date).toLocaleDateString()}</p>
                                     </div>
                                     <StarRating rating={review.rating} className="my-1" />
                                     <p className="text-muted-foreground text-sm">{review.comment}</p>

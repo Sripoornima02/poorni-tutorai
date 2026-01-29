@@ -18,7 +18,7 @@ export default function Home() {
         <TutorDirectory tutors={tutors} />
       </main>
       <footer className="bg-secondary/50 py-6 mt-12">
-        <div className="container mx-auto px-4 text-center text-muted-foreground text-sm">
+        <div className="container mx-auto px-4 text-center text-muted-foreground text-sm" suppressHydrationWarning>
           &copy; {new Date().getFullYear()} EduConnect. All rights reserved.
         </div>
       </footer>

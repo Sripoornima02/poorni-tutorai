@@ -17,14 +17,14 @@ const MessageSchema = z.object({
 });
 
 // Input schema for the flow
-export const TutorChatInputSchema = z.object({
+const TutorChatInputSchema = z.object({
   subject: z.string().nullable().describe('The currently locked subject, or null if none is set.'),
   messages: z.array(MessageSchema).describe('The history of the conversation.'),
 });
 export type TutorChatInput = z.infer<typeof TutorChatInputSchema>;
 
 // Output schema for the flow
-export const TutorChatOutputSchema = z.object({
+const TutorChatOutputSchema = z.object({
   subject: z.string().nullable().describe("The new subject for the next turn, or null if it's been reset."),
   response: z.string().describe('The chatbot\'s response to the user.'),
 });

@@ -72,7 +72,6 @@ export default function BookingSection({ tutor }: BookingSectionProps) {
               onSelect={setDate}
               className="rounded-md border"
               disabled={!isClient ? () => true : (day) => day < new Date(new Date().setDate(new Date().getDate() - 1))}
-              suppressHydrationWarning
             />
           </div>
           {date && (
@@ -112,7 +111,7 @@ export default function BookingSection({ tutor }: BookingSectionProps) {
               Please review the details of your tutoring session before confirming.
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 py-4" suppressHydrationWarning>
+          <div className="space-y-4 py-4">
             <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Tutor:</span>
                 <span className="font-semibold">{tutor.name}</span>
